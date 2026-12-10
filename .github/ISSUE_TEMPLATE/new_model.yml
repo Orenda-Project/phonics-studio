@@ -1,0 +1,18 @@
+name: Suggest a model or voice to add
+description: A TTS model, voice or language we should try
+labels: [enhancement]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model name and link
+    validations: {required: true}
+  - type: input
+    id: licence
+    attributes:
+      label: Licence of the weights (can we redistribute the clips?)
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it might do better on letter sounds

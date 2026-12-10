@@ -9,13 +9,15 @@
   <a href="https://orenda-project.github.io/phonics-studio/"><b>Open the live site</b></a> ·
   <a href="#what-the-tabs-do">Tabs</a> ·
   <a href="#run-it-locally">Run locally</a> ·
-  <a href="#adding-new-takes">Add takes</a> ·
+  <a href="docs/DATA.md#adding-new-takes">Add takes</a> ·
+  <a href="https://github.com/Orenda-Project/phonics-studio/discussions">Discussions</a> ·
   <a href="AUDIO-LICENSES.md">Audio licences</a>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/code-MIT-blue.svg"></a>
   <a href="AUDIO-LICENSES.md"><img alt="Audio licences vary" src="https://img.shields.io/badge/audio-see%20AUDIO--LICENSES-orange.svg"></a>
+  <a href="https://github.com/Orenda-Project/phonics-studio/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Orenda-Project/phonics-studio?include_prereleases"></a>
   <img alt="React 19, Vite, TypeScript, Tailwind 4" src="https://img.shields.io/badge/React%2019%20%C2%B7%20Vite%20%C2%B7%20TypeScript%20%C2%B7%20Tailwind%204-444.svg">
 </p>
 
@@ -32,12 +34,12 @@ We built Phonics Studio to answer one question: **can open text-to-speech models
 ### What we found
 
 1. In our review, the letter sounds used today in Rumi's FLN child reading check (Jugnu) are not all correct. You can hear them next to a human teacher in the **Sounds** picker and judge for yourself.
-2. 13 open TTS models, with about 2,500 takes in British and American voices, could not produce a fully correct set.
+2. In our listening review, none of the 13 open TTS models, across about 2,500 takes in British and American voices, produced a fully correct set. Every take is in Voice Check, so you can repeat the review yourself.
 3. Several models only work for a bare sound when it sits inside a carrier phrase such as "The word is cat", so we also generated full sentences ("The sound of this letter is mmm.").
 4. The "closeness" score on each take is a cheap automatic measure. It saves time and is not a verdict. Nobody should trust it over their ear.
 5. Our recommendation: **an intensive review by teachers, or human recordings.** Do not ship synthetic letter sounds unreviewed.
 
-A write-up of the method and results is coming soon on the Orenda Tinkering blog: <https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/> (not live yet).
+A write-up of the method and results is coming soon on the [Orenda Tinkering blog](https://orenda-project.github.io/tinkering-rnd/), at `/posts/phonics-voices-13-models/` (not live yet; this link will be added when it is).
 
 ## What the tabs do
 
@@ -84,82 +86,24 @@ Needs Node 20.19 or newer.
 ```bash
 git clone https://github.com/Orenda-Project/phonics-studio.git
 cd phonics-studio
-npm install --legacy-peer-deps
+npm install
 npm run dev          # http://localhost:3000
 npm run lint         # type check
 npm run build        # production build in dist/ (relative base, works on GitHub Pages)
 npm run preview      # serve dist/ locally
 ```
 
-The project's lockfile was made with `--legacy-peer-deps`; use the same flag if your npm reports a peer-dependency conflict.
+If your npm reports a peer-dependency conflict, `npm install --legacy-peer-deps` also works.
 
 To publish your own copy to GitHub Pages: `sh scripts/deploy-pages.sh`, then set Pages to deploy from the `gh-pages` branch.
 
 ## Data layout
 
-Everything the app plays lives under `public/`, so there is no server.
-
-```
-public/
-  voices/
-    manifest.json            take list (shape below)
-    uk/<sound-id>/<n>.mp3    British woman takes, 1.mp3, 2.mp3, ...
-    us/<sound-id>/<n>.mp3    American woman takes
-    words/<uk|us>/<word>.mp3 word audio for the Word Blender
-  sentences/
-    manifest.json            carrier-sentence list
-    uk|us/<sound-id>/<id>.mp3
-  rc/
-    human-<sound-id>.mp3     Human teacher letter sounds
-    human-word-<word>.mp3    Human teacher words
-    jugnu-<sound-id>.mp3     Jugnu letter sounds
-    index.json               list of the clips above (npm run rc-index rebuilds it)
-```
-
-`<sound-id>` is the id in [`src/data/phonemes.ts`](src/data/phonemes.ts), such as `short-a`, `cons-m`, `digraph-sh`.
-
-A take in `public/voices/manifest.json` (`accents.<uk|us>.<sound-id>` is an array of these):
-
-```json
-{
-  "n": 3,
-  "model": "Chatterbox",
-  "voice": "bf_emma ref",
-  "text": "aah",
-  "kind": "char",
-  "g2p": "",
-  "close": 33,
-  "top": false
-}
-```
-
-| Field | Meaning |
-|---|---|
-| `n` | take number, the file is `<n>.mp3` |
-| `model` | which TTS model made it (used for filtering and licences) |
-| `voice` | voice or reference used |
-| `text` | the spelling the model was given. `kind: "ipa"` means it was typed as IPA between slashes (shown as `/ææ/`) |
-| `kind` | `char` (letters as written), `spell` (plain spelling whose phonemes were checked) or `ipa` |
-| `g2p` | the phonemes the model's text front end produced, when logged |
-| `close` | 0 to 100 automatic similarity to a reference clip (a hint, not a verdict) |
-| `top` | one of the 3 closest takes for that sound |
-
-A sentence in `public/sentences/manifest.json`: `{ "id": "9d348dcf", "model": "Chatterbox", "text": "Say it with me: aw.", "tpl": "T4", "spell": "aw" }`, played from `sentences/<accent>/<sound-id>/<id>.mp3`.
-
-### Adding new takes
-
-1. Generate clips as mono mp3 (we used 64 kbps), trimmed of silence, with short fades, at about -18 LUFS so takes compare fairly.
-2. Copy them into `public/voices/<uk|us>/<sound-id>/` as the next free number.
-3. Add an entry per file to `public/voices/manifest.json` with at least `n`, `model`, `voice`, `text`, `kind`. Leave out `close` if you have no reference.
-4. For carrier sentences, do the same in `public/sentences/` with a unique `id`.
-5. Add the model and its licence to [AUDIO-LICENSES.md](AUDIO-LICENSES.md).
-6. `npm run dev` and listen in Voice Check. New takes appear at the end of each sound.
-
-To drop non-commercial models from a build, see [AUDIO-LICENSES.md](AUDIO-LICENSES.md#1-synthetic-clips-from-13-open-tts-models).
+Everything the app plays lives under `public/`, so there is no server. Voices are in `public/voices/`, carrier sentences in `public/sentences/`, and the shipped human teacher and Jugnu clips in `public/rc/`. The take format, manifest fields and the steps for adding new takes are in **[docs/DATA.md](docs/DATA.md)**.
 
 ## Contributing
 
-Listening reviews, new models and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md).
+Listening reviews, new models and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Ask questions in [Discussions](https://github.com/Orenda-Project/phonics-studio/discussions); report security or leaked-audio problems privately as described in [SECURITY.md](SECURITY.md).
 
 ## Licence
 

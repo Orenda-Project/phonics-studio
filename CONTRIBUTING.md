@@ -1,5 +1,7 @@
 # Contributing
 
+Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+
 Thanks for helping. The most useful contributions are **listening reviews** (which takes are right or wrong) and **new takes** from more models, voices or languages. Code fixes are welcome too.
 
 ## Quick start
@@ -7,7 +9,7 @@ Thanks for helping. The most useful contributions are **listening reviews** (whi
 ```bash
 git clone https://github.com/Orenda-Project/phonics-studio.git
 cd phonics-studio
-npm install --legacy-peer-deps
+npm install
 npm run dev        # http://localhost:3000
 npm run lint       # type check, must pass
 npm run build      # production build into dist/
@@ -22,7 +24,7 @@ npm run build      # production build into dist/
 
 ## Adding takes
 
-See "Adding new takes" in the [README](README.md#adding-new-takes). In short: put the mp3 under `public/voices/<uk|us>/<sound-id>/<n>.mp3` (or `public/sentences/...`) and add a matching entry with the model name to the manifest. Do not send audio from a model whose licence forbids redistribution, and add the model to [AUDIO-LICENSES.md](AUDIO-LICENSES.md) in the same PR.
+See [docs/DATA.md](docs/DATA.md) for the full steps. In short: put the mp3 under `public/voices/<uk|us>/<sound-id>/<n>.mp3` (or `public/sentences/...`) and add a matching entry with the model name to the manifest. Do not send audio from a model whose licence forbids redistribution, and add the model to [AUDIO-LICENSES.md](AUDIO-LICENSES.md) in the same PR.
 
 ## Never commit
 

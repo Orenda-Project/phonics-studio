@@ -1,0 +1,28 @@
+name: Review a sound (right or wrong)
+description: Tell us a take or a human clip is right or wrong
+labels: [review]
+body:
+  - type: markdown
+    attributes:
+      value: In Voice Check press "Copy my review" and paste it below, or fill the fields.
+  - type: input
+    id: sound
+    attributes:
+      label: Sound id and accent
+      placeholder: cons-m, UK
+    validations: {required: true}
+  - type: input
+    id: take
+    attributes:
+      label: Model and take number
+      placeholder: Chatterbox 101
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict
+      options: [Right, Wrong, Close but not right]
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes:
+      label: What is wrong, or what spelling should we try?
