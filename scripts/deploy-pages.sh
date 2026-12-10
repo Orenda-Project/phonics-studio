@@ -5,8 +5,8 @@ set -e
 cd "$(dirname "$0")/.."
 npm run build
 # Guard: rc/ may hold only the shipped comparison sets (human-*, jugnu-*). Anything else is a licensing mistake.
-# Strict: only flat files named human-*.mp3 or jugnu-*.mp3 (no subfolders, dotfiles or other types).
-BAD=$(find dist/rc -mindepth 1 | sed 's|^dist/rc/||' | grep -vE '^(human|jugnu)-[A-Za-z0-9_-]+\.mp3$' || true)
+# Strict: only flat files named human-*.mp3 or jugnu-*.mp3, plus the index.json that lists them (no subfolders, dotfiles or other types).
+BAD=$(find dist/rc -mindepth 1 | sed 's|^dist/rc/||' | grep -vE '^((human|jugnu)-[A-Za-z0-9_-]+\.mp3|index\.json)$' || true)
 [ -z "$BAD" ] || { echo "Refusing to deploy, unexpected files in dist/rc:"; echo "$BAD"; exit 1; }
 REMOTE=$(git remote get-url origin)
 D=$(mktemp -d)

@@ -113,6 +113,7 @@ public/
     human-<sound-id>.mp3     Human teacher letter sounds
     human-word-<word>.mp3    Human teacher words
     jugnu-<sound-id>.mp3     Jugnu letter sounds
+    index.json               list of the clips above (npm run rc-index rebuilds it)
 ```
 
 `<sound-id>` is the id in [`src/data/phonemes.ts`](src/data/phonemes.ts), such as `short-a`, `cons-m`, `digraph-sh`.
