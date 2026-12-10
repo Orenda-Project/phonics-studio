@@ -29,12 +29,12 @@
 
 Children learn to read by hearing that the letter **m** says "mmm", not "em". In foundational literacy and numeracy (FLN) work, the audio of those letter sounds matters: if the recording says "muh" or "em", a child learns the wrong thing and a teacher cannot tell.
 
-We built Phonics Studio to answer one question: **can open text-to-speech models produce correct letter sounds, and can a teacher judge them quickly?** It plays all 46 English sounds, lets a teacher blend them into words, and holds a review bench with about 2,600 takes (and about 2,400 carrier sentences) from 13 open TTS models for a teacher to mark right or wrong.
+We built Phonics Studio to answer one question: **can open text-to-speech models produce correct letter sounds, and can a teacher judge them quickly?** It plays all 46 English sounds, lets a teacher blend them into words, and holds a review bench with about 2,800 takes (and about 2,400 carrier sentences) from 13 open TTS models for a teacher to mark right or wrong.
 
 ### What we found
 
 1. In our review, the letter sounds used today in Rumi's FLN child reading check (Jugnu) are not all correct. You can hear them next to a human teacher in the **Sounds** picker and judge for yourself.
-2. In our listening review, none of the 13 open TTS models, across about 2,600 takes in British and American voices, produced a fully correct set. Every take is in Voice Check, so you can repeat the review yourself.
+2. In our listening review, none of the 13 open TTS models, across about 2,800 takes in British and American voices, produced a fully correct set. Every take is in Voice Check, so you can repeat the review yourself.
 3. Several models only work for a bare sound when it sits inside a carrier phrase such as "The word is cat", so we also generated full sentences ("The sound of this letter is mmm.").
 4. The "closeness" score on each take is a cheap automatic measure. It saves time and is not a verdict. Nobody should trust it over their ear.
 5. Our recommendation: **an intensive review by teachers, or human recordings.** Do not ship synthetic letter sounds unreviewed.
