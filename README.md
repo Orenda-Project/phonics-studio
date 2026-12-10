@@ -39,7 +39,7 @@ We built Phonics Studio to answer one question: **can open text-to-speech models
 4. The "closeness" score on each take is a cheap automatic measure. It saves time and is not a verdict. Nobody should trust it over their ear.
 5. Our recommendation: **an intensive review by teachers, or human recordings.** Do not ship synthetic letter sounds unreviewed.
 
-A write-up of the method and results is coming soon on the [Orenda Tinkering blog](https://orenda-project.github.io/tinkering-rnd/), at `/posts/phonics-voices-13-models/` (not live yet; this link will be added when it is).
+The full write-up of the method and results is on the Orenda Tinkering blog: [Rumi's phonics sounds failed one listener's ear. 13 TTS models got 33 of 46 past it](https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/).
 
 ## What the tabs do
 
