@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Reference-course clips are never committed. Only the two shipped sets are allowed in public/rc.
+public/rc/*
+!public/rc/human-*.mp3
+!public/rc/jugnu-*.mp3
