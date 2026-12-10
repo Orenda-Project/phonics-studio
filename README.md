@@ -49,7 +49,7 @@ A write-up of the method and results is coming soon on the [Orenda Tinkering blo
 | **Word Blender** | Tap each sound in a word, then blend them. Built-in levels plus a custom mode where you pick the sounds. |
 | **Listen & Find** | A listening game: hear a sound, tap the matching tile. |
 | **Teacher Audio Lab** | Fine-tune respellings for browser voices, copy W3C SSML `<phoneme>` tags, and export MP3s as a ZIP. Optional keys for ElevenLabs, Azure or Google voices are kept in your browser only. |
-| **Voice Check** | The review bench. For each sound, every take from every model, with the model, voice and the spelling it was given. Mark **Right** or **Wrong**, add a comment or a better spelling, press **Use** to make the whole app play that take, and **Copy my review** to share your marks. A green "Closest" tag shows the takes nearest a reference clip. Filter by model and accent. |
+| **Voice Check** | The review bench. For each sound, every take from every model, with the model, voice and the spelling it was given. Press **Right** or **Wrong** (Wrong opens a comment box and a "better spelling" box), press **Use** to make the whole app play that take. Marks are saved in your browser only: press **Copy my review** and paste the text into a [review issue](https://github.com/Orenda-Project/phonics-studio/issues/new?template=take_review.yml) to share it. A green "Closest" tag shows the takes nearest a reference clip. Filter by model and accent. |
 | **Sentences** | The same sounds inside full carrier sentences, from every model, so you can judge the sound in running speech. |
 
 <p align="center">
@@ -62,12 +62,12 @@ The **Sounds** menu in the top bar chooses where every tab gets its audio:
 
 | Option | Plays |
 |---|---|
-| **Our voices** | The takes marked with **Use** in Voice Check (take 1 until you pick another). |
+| **Our voices** | The takes marked with **Use** in Voice Check (take 1 of each sound until you press Use on another). |
 | **Reference course** | Clips you load from your own computer. Not shipped. See [docs/reference-clips.md](docs/reference-clips.md). |
 | **Human teacher** | Recordings by a Taleemabad staff member, shipped with permission. |
 | **Jugnu now** | Letter sounds from Rumi's FLN child reading check, shipped for comparison. |
 
-If a source has no clip for a sound, our own take plays instead.
+Human teacher and Jugnu each cover 23 of the 46 sounds (the short vowels, most consonants and stops; none of the long vowels, r-vowels or digraphs), and Reference course is empty until you load clips. When a source has no clip for a sound, our own take plays instead.
 
 ### Load your own reference clips
 

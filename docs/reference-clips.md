@@ -5,7 +5,7 @@ The **Reference course** source lets you hear any course or app's letter sounds 
 ## Option 1: load them in the browser (works on the live site)
 
 1. Put the course's letter-sound clips in one folder as `.mp3` files, named as in the table below.
-2. Open the live site, go to **Voice Check**, press **Load comparison clips from my computer**, select all the files (Ctrl+A) and open them.
+2. Open the live site, go to **Voice Check**, press **Load comparison clips from my computer**, select all the files (Ctrl+A on a computer; on a phone, tap each file or use your file picker's Select all) and open them.
 3. A green **Reference course** button appears next to each sound that has a clip. In the top bar, set **Sounds** to **Reference course** to use the clips everywhere.
 
 The clips are saved in your browser (IndexedDB) so you load them once. Clearing site data removes them. A sound with no clip falls back to our own take.
@@ -15,6 +15,8 @@ The clips are saved in your browser (IndexedDB) so you load them once. Clearing 
 Run the app locally (`npm run dev`) and copy the files to `public/rc/`. `.gitignore` keeps them out of git and `scripts/deploy-pages.sh` refuses to deploy them.
 
 ## File names
+
+File names must match exactly (lower case, `.mp3`). Files with other names are ignored without a message. The app has 46 sounds; the table lists the 45 that have a reference file. The sound `aw-au` (aw / au) has none, so it always plays our own take.
 
 | Sound id | Shown as | IPA | Reference file |
 |---|---|---|---|

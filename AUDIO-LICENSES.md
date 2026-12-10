@@ -26,21 +26,14 @@ How this was checked: the licence column was recorded per model while we install
 
 **Attribution for Kyutai clips.** Kyutai TTS is CC-BY-4.0 and its built-in voice embedding is derived from the CC-BY-4.0 VCTK corpus (University of Edinburgh). If you reuse those clips, credit "Kyutai TTS (CC-BY-4.0), voice derived from VCTK speaker p225 (CC-BY-4.0)".
 
-**Filtering out non-commercial clips.** Each take carries its model name, so you can drop the restricted ones before shipping a commercial build:
+**Filtering out non-commercial clips.** Each take carries its model name, so a script can drop the restricted ones before a commercial build. Run it on a copy of the repo, because it deletes files:
 
 ```bash
-node -e '
-const fs = require("fs");
-const NC = new Set(["F5-TTS", "Fish S2-Pro"]);   // add "Higgs Audio v2" / "IndexTTS2" if you cannot meet their terms
-for (const f of ["public/voices/manifest.json", "public/sentences/manifest.json"]) {
-  const m = JSON.parse(fs.readFileSync(f));
-  for (const acc of Object.values(m.accents))
-    for (const id of Object.keys(acc)) acc[id] = acc[id].filter(t => !NC.has(t.model));
-  fs.writeFileSync(f, JSON.stringify(m));
-}'
+node scripts/filter-noncommercial.mjs --drop "F5-TTS,Fish S2-Pro" --no-rc
+# add "Higgs Audio v2,IndexTTS2" to --drop if you cannot meet their terms
 ```
 
-Then delete the orphaned mp3 files (the app only plays takes that are listed in a manifest). The ranking and the "Closest" hint are unaffected.
+It removes those models' takes and sentences from both manifests, deletes their mp3 files, recomputes the "Closest" flags for what is left, and with `--no-rc` also removes the human teacher and Jugnu clips (see below: they must not ship in a commercial product). Use `--dry-run` to see the count first.
 
 ## 2. Human teacher clips
 
