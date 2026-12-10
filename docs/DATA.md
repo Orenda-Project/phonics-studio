@@ -60,7 +60,7 @@ A sentence in `public/sentences/manifest.json`: `{ "id": "9d348dcf", "model": "C
 3. Add an entry per file to `public/voices/manifest.json` with at least `n`, `model`, `voice`, `text`, `kind`. Leave out `close` and `top` if you have no reference clip.
 4. For carrier sentences, do the same in `public/sentences/` with a unique `id`.
 5. Add the model and its licence to [AUDIO-LICENSES.md](../AUDIO-LICENSES.md).
-6. `npm run dev` and listen in Voice Check. With the default "closest first" order a take without a `close` value sorts below the scored takes, and fix rounds (101 and up) sort above everything; untick "Closest first" to see takes in number order.
+6. `npm run dev` and listen in Voice Check. With the default "closest first" order a take without a `close` value sorts below the scored takes, and fix rounds (101 and up) sort above everything; untick "Closest to the reference course first" to see takes in number order.
 
 To make a commercial-safe build, use `scripts/filter-noncommercial.mjs`, see [AUDIO-LICENSES.md](../AUDIO-LICENSES.md#1-synthetic-clips-from-13-open-tts-models).
 
