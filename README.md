@@ -29,7 +29,7 @@
 
 Children learn to read by hearing that the letter **m** says "mmm", not "em". In foundational literacy and numeracy (FLN) work, the audio of those letter sounds matters: if the recording says "muh" or "em", a child learns the wrong thing and a teacher cannot tell.
 
-We built Phonics Studio to answer one question: **can open text-to-speech models produce correct letter sounds, and can a teacher judge them quickly?** It plays all 46 English sounds, lets a teacher blend them into words, and holds a review bench with about 2,800 takes (and about 2,400 carrier sentences) from 13 open TTS models for a teacher to mark right or wrong.
+We built Phonics Studio to answer one question: **can open text-to-speech models produce correct letter sounds, and can a teacher judge them quickly?** It plays all 46 English sounds, lets a teacher blend them into words, and holds a review bench with about 3,100 takes (and about 2,400 carrier sentences) from 13 open TTS models, ElevenLabs, and voice conversion of a human teacher's clips, for a teacher to mark right or wrong.
 
 ### What we found
 
@@ -38,6 +38,8 @@ We built Phonics Studio to answer one question: **can open text-to-speech models
 3. Several models only work for a bare sound when it sits inside a carrier phrase such as "The word is cat", so we also generated full sentences ("The sound of this letter is mmm.").
 4. The "closeness" score on each take is a cheap automatic measure. It saves time and is not a verdict. Nobody should trust it over their ear.
 5. Our recommendation: **an intensive review by teachers, or human recordings.** Do not ship synthetic letter sounds unreviewed.
+
+**Added 2026-12-11.** ElevenLabs takes (v3, Multilingual v2, and Flash v2 with an IPA `<phoneme>` tag; Alice for UK, Sarah for US). In a first British review, v3 got the vowels, the r-vowels and the stops b, d, g, p, t right, but failed most held consonants (f, h, l, n, r, s, v, z, j, ch, th, zh). For those we added a second route: the human teacher's own clip re-voiced into the same Alice voice with Seed-VC and Chatterbox VC, so the pronunciation is a real person's and only the voice changes. Filter Voice Check by those model names to hear them. They are not reviewed yet.
 
 The full write-up of the method and results is on the Orenda Tinkering blog: [Rumi's phonics sounds failed one listener's ear. 13 TTS models got 33 of 46 past it](https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/).
 
@@ -111,4 +113,4 @@ Code: [MIT](LICENSE). Audio: depends on the model or source, see [AUDIO-LICENSES
 
 ## Credits
 
-Built by the Orenda Project team at Taleemabad, with the Kokoro, Chatterbox, Parler-TTS, F5-TTS, Higgs Audio, CosyVoice, IndexTTS2, Fish Audio, Zonos, StyleTTS2, Kyutai, VibeVoice and Dia2 teams' open models. Human teacher clips recorded by a Taleemabad staff member with permission. Jugnu letter sounds come from Rumi's FLN child reading check (Taleemabad). Built with React, Vite, Tailwind CSS, lucide-react and JSZip.
+Built by the Orenda Project team at Taleemabad, with the Kokoro, Chatterbox, Parler-TTS, F5-TTS, Higgs Audio, CosyVoice, IndexTTS2, Fish Audio, Zonos, StyleTTS2, Kyutai, VibeVoice and Dia2 teams' open models, Seed-VC (Plachtaa) for voice conversion, and ElevenLabs (elevenlabs.io) for the ElevenLabs takes. Human teacher clips recorded by a Taleemabad staff member with permission. Jugnu letter sounds come from Rumi's FLN child reading check (Taleemabad). Built with React, Vite, Tailwind CSS, lucide-react and JSZip.

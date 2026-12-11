@@ -35,6 +35,24 @@ node scripts/filter-noncommercial.mjs --drop "F5-TTS,Fish S2-Pro" --no-rc
 
 It removes those models' takes and sentences from both manifests, deletes their mp3 files, recomputes the "Closest" flags for what is left, and with `--no-rc` also removes the human teacher and Jugnu clips (see below: they must not ship in a commercial product). Use `--dry-run` to see the count first.
 
+## 1b. ElevenLabs clips and voice-conversion clips (added 2026-12-11)
+
+`public/voices/` takes numbered 301 to 316 and 351 to 353.
+
+| Model (`model` field) | What it is | Licence | Commercial use of the clips |
+|---|---|---|---|
+| ElevenLabs v3, ElevenLabs Multilingual v2, ElevenLabs Flash v2 (IPA) | ElevenLabs text-to-speech, premade voices Alice (UK) and Sarah (US), made on a free ElevenLabs plan | ElevenLabs terms of service | **no.** Free-plan output is non-commercial and must credit ElevenLabs: "Voice by ElevenLabs (elevenlabs.io)" |
+| Seed-VC, Seed-VC f0 44k | Seed-VC (Plachtaa) voice conversion: the human teacher's clip (section 2) re-voiced into the ElevenLabs Alice timbre, using a 12-second Alice clip as the target | Seed-VC is GPL-3.0; the target timbre is ElevenLabs output | **no**, because the target voice is free-plan ElevenLabs output and the source is a human clip limited to this tool |
+| Chatterbox VC | Chatterbox voice conversion (Resemble AI, MIT), same source and target as above. Chatterbox normally adds an inaudible Perth watermark; it was **not** applied here (the watermark library did not load on our server) | MIT | **no**, same reasons as Seed-VC |
+
+The voice-conversion takes keep the teacher's pronunciation and replace her voice with Alice's. They do not clone the teacher's voice, and no model was trained on her recordings. Treat them like the human clips: use them only inside this tool.
+
+To drop all of them before a commercial build:
+
+```bash
+node scripts/filter-noncommercial.mjs --drop "F5-TTS,Fish S2-Pro,ElevenLabs v3,ElevenLabs Multilingual v2,ElevenLabs Flash v2 (IPA),Seed-VC,Seed-VC f0 44k,Chatterbox VC" --no-rc
+```
+
 ## 2. Human teacher clips
 
 `public/rc/human-*.mp3`. Recorded by a Taleemabad staff member, used with permission. The speaker is not named. Included so reviewers can hear a human reference next to the models. Do not reuse them outside this tool, and do not use them to train or clone a voice.
