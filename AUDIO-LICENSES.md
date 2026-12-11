@@ -53,6 +53,21 @@ To drop all of them before a commercial build:
 node scripts/filter-noncommercial.mjs --drop "F5-TTS,Fish S2-Pro,ElevenLabs v3,ElevenLabs Multilingual v2,ElevenLabs Flash v2 (IPA),Seed-VC,Seed-VC f0 44k,Chatterbox VC" --no-rc
 ```
 
+### More voice conversion (added 2026-12-12)
+
+Takes numbered 400 to 479 (n = 400 + model x 10 + voice). Source: the human teacher's clips (section 2). Target voices: Alice (ElevenLabs free plan, so non-commercial), and Kokoro `bf_emma`, `af_bella`, `bm_george` (UK tab) and `af_heart` (US tab), which are Apache-2.0.
+
+| Model (`model` field) | Licence of the model | Notes |
+|---|---|---|
+| Praat pitch+formant shift | Praat / parselmouth GPL-3.0+ (a tool; the output is not covered) | Not a neural clone: the teacher's clip with pitch and formants shifted toward each voice |
+| kNN-VC | MIT (code, WavLM-Large, vocoder) | Alice takes used only 11 s of Alice speech, so they may sound mumbled |
+| OpenVoice v2 | MIT (code and V2 weights) | Tone-colour converter |
+| CosyVoice3 VC | Apache-2.0 | Fun-CosyVoice3-0.5B in voice-conversion mode |
+
+FreeVC, Amphion Vevo (timbre mode) and RVC (Applio) were also run and rejected in listening, so they are not included.
+
+All of these keep the teacher's pronunciation, so the limits on the human clips (section 2) apply: use them inside this tool, for review and sharing. Ask before any commercial reuse. To drop them: add `Praat pitch+formant shift,kNN-VC,OpenVoice v2,CosyVoice3 VC` to the `--drop` list above.
+
 ## 2. Human teacher clips
 
 `public/rc/human-*.mp3`. Recorded by a Taleemabad staff member, used with permission. The speaker is not named. Included so reviewers can hear a human reference next to the models. Do not reuse them outside this tool, and do not use them to train or clone a voice.
