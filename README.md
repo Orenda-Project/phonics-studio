@@ -103,6 +103,16 @@ To publish your own copy to GitHub Pages: `sh scripts/deploy-pages.sh`, then set
 
 Everything the app plays lives under `public/`, so there is no server. Voices are in `public/voices/`, carrier sentences in `public/sentences/`, and the shipped human teacher and Jugnu clips in `public/rc/`. The take format, manifest fields and the steps for adding new takes are in **[docs/DATA.md](docs/DATA.md)**.
 
+## Our own phonics models (next step)
+
+Phonics Studio compared 13 existing TTS models. We then trained our own two small models: a speaker that says the 47 isolated phonics sounds and a 3 MB listener that checks them. Both run in the browser. Research preview, not for commercial use.
+
+- Try them: [Phonics Lab](https://orenda-project.github.io/tinkering-rnd/phonics-lab/)
+- All links: [Open phonics models](https://orenda-project.github.io/tinkering-rnd/phonics-models/)
+- Models: [huggingface.co/oyekamal/phonics-models](https://huggingface.co/oyekamal/phonics-models)
+- Code: [phonics-model](https://github.com/Orenda-Project/phonics-model) (training) · [phonics-lab](https://github.com/Orenda-Project/phonics-lab) (browser app)
+- Write-ups: [13 TTS models](https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/) · [our own tiny models](https://orenda-project.github.io/tinkering-rnd/posts/phonics-own-tiny-models/)
+
 ## Contributing
 
 Listening reviews, new models and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Ask questions in [Discussions](https://github.com/Orenda-Project/phonics-studio/discussions); report security or leaked-audio problems privately as described in [SECURITY.md](SECURITY.md).
